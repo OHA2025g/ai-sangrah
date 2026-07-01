@@ -1,0 +1,91 @@
+{
+  "theme": "Light",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "emotional_tone": "Authoritative, Secure, Modern, Trustworthy, Efficient",
+  "typography": {
+    "headings": {
+      "font_family": "Outfit, sans-serif",
+      "classes": "font-sans tracking-tight text-slate-900",
+      "rules": "DO NOT use Inter for headings. Use varying weights (Medium/Bold) for hierarchy. Keep line-height tight (leading-none for large headings)."
+    },
+    "body": {
+      "font_family": "IBM Plex Sans, sans-serif",
+      "classes": "font-sans text-slate-600",
+      "rules": "Optimize for data density. Use leading-snug for tables and leading-relaxed for descriptions."
+    }
+  },
+  "color_palette": {
+    "background": "bg-slate-50",
+    "surface": "bg-white",
+    "primary": "bg-indigo-900",
+    "primary_hover": "hover:bg-indigo-800",
+    "primary_text": "text-indigo-900",
+    "secondary": "bg-blue-600",
+    "text_main": "text-slate-900",
+    "text_muted": "text-slate-500",
+    "border": "border-slate-200",
+    "status": {
+      "gold_ready": "bg-emerald-100 text-emerald-800 border-emerald-200",
+      "silver_ready": "bg-blue-100 text-blue-800 border-blue-200",
+      "bronze_ready": "bg-amber-100 text-amber-800 border-amber-200",
+      "not_ready": "bg-rose-100 text-rose-800 border-rose-200"
+    }
+  },
+  "layout_spacing": {
+    "grid_strategy": "Control Room Grid. Base: grid-cols-1 md:grid-cols-4 lg:grid-cols-12 gap-6.",
+    "card_spacing": "Standard widgets get p-6. Dense data tables get p-0 inside cards with overflowing hidden.",
+    "surfaces": "Use flat solid surfaces. Cards: bg-white border border-slate-200 shadow-sm rounded-lg. No extreme glassmorphism for data clarity.",
+    "f_pattern": "Place critical metrics (Compliance %, Quality %) at top-left. Secondary charts below."
+  },
+  "components": {
+    "buttons": "Solid primary (indigo-900). Outline for secondary. Always define hover state with explicit text color. Require data-testid.",
+    "marketplace_cards": "Netflix-style: grid-cols-2 md:grid-cols-4 lg:grid-cols-5. Image thumbnail top (h-32), crisp typography below, badges overlaying the image. Use group-hover:scale-105 for images.",
+    "wizard": "7-step vertical or horizontal stepper. Clear active/completed states using primary colors.",
+    "charts": "Recharts. Use monochromatic shades of blue/indigo for primary data, accessible status colors for categorical.",
+    "ai_copilot": "Floating drawer or bottom-right widget. Give it a distinct 'Tracing Beam' or subtle glowing border to separate from raw data.",
+    "icons": "Use lucide-react. Stroke width 1.5 for a clean, professional look."
+  },
+  "accessibility": {
+    "contrast": "Ensure 4.5:1 on text. Text over images must have dark gradient overlays.",
+    "testing": "MANDATORY: All interactive elements (buttons, inputs, links, tabs) MUST have data-testid attributes (e.g., data-testid='dataset-search-input')."
+  },
+  "media": {
+    "hero_backgrounds": [
+      {
+        "url": "https://images.pexels.com/photos/17483870/pexels-photo-17483870.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Abstract data network for login/premium intro background"
+      },
+      {
+        "url": "https://images.pexels.com/photos/10325707/pexels-photo-10325707.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Vibrant connection visualization for Copilot/AI features"
+      }
+    ],
+    "government_context": [
+      {
+        "url": "https://images.pexels.com/photos/19883685/pexels-photo-19883685.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Indian government building for branding/auth screen"
+      },
+      {
+        "url": "https://images.pexels.com/photos/36817668/pexels-photo-36817668.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Alternate architecture for branding/auth screen"
+      }
+    ],
+    "avatars": [
+      {
+        "url": "https://images.pexels.com/photos/6592397/pexels-photo-6592397.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Professional user profile"
+      },
+      {
+        "url": "https://images.pexels.com/photos/12903186/pexels-photo-12903186.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Professional user profile"
+      }
+    ]
+  },
+  "development_rules": [
+    "Use .js files (NOT .tsx) for all React components.",
+    "Do NOT build generic 'Bootstrap' layouts. Use aggressive asymmetry for marketing/login pages, and tight data-density for the dashboard.",
+    "Apply Progressive Disclosure: the dataset details page should show a high-level summary first, with tabs for Schema, Lineage, Audit.",
+    "Data Lineage should use connected nodes or a clean tree diagram. Avoid complex 3D if it hurts clarity.",
+    "Implement Shadcn/UI for inputs, tables, dialogs, heavily customizing them to remove the default Vercel look."
+  ]
+}
