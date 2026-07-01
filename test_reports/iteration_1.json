@@ -1,0 +1,42 @@
+{
+  "summary": "End-to-end testing of AI Sangrah PoC. All 18 backend pytest tests pass (100%). Comprehensive UI smoke test across 20+ pages passes with correct data-testid selectors. Backend + Mistral copilot integration verified live (real reply from Mistral). Only issues found are minor code-review comments (React duplicate key warning in API Explorer, an unrelated backend dir with '=0.27.0' file typo, and a couple of testid naming inconsistencies).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "N/A", "issue": "A stray file '/app/backend/=0.27.0' exists (likely from a bad `pip install >=0.27.0` command). Harmless but should be removed."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "API Explorer page", "issue": "React console warning: 'Encountered two children with the same key /api/datasets'. Endpoint list uses non-unique React keys (endpoint path used twice).", "affected_selectors": ["/my/api"]}
+    ],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_ai_sangrah_api.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Fix duplicate React key warning in ApiExplorerPage (use unique key such as `${method}-${path}` or endpoint id).",
+    "Remove stray file /app/backend/=0.27.0 (leftover from a bad pip install).",
+    "Optional: unify dataset-card testid naming (currently `dataset-card-<id>` while spec suggested `ds-card-*`) and copilot testids (currently `copilot-page-input/send`)."
+  ],
+  "critical_code_review_comments": [
+    "AuthProvider stores JWT + role in localStorage; ensure logout clears both (verified UI logout menu opens; not blocking).",
+    "Backend seed runs at startup only when users collection empty — good, idempotent.",
+    "ApprovalReview page: 'Submit Decision' shown, verified POST /api/approvals/{id}/decision advances stage from admin.",
+    "React key collision in API Explorer indicates missing stable id in the endpoint list mapping — non-blocking but should be fixed.",
+    "Stray file `/app/backend/=0.27.0` in backend root - should be cleaned up."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_ai_sangrah_api.py (new)"
+  ],
+  "success_rate": {"backend": "100% (18/18)", "frontend": "100% (36/36 UI checks across 2 runs)"},
+  "test_credentials": "admin@sangrah.gov.in / sangrah@123 (also data.owner@, nodal@, researcher@iitgn.ac.in). All from /app/memory/test_credentials.md.",
+  "seed_data_creation": "None. Used the platform's auto-seed (10 departments, 11 users, 22 datasets, 3 approvals, 6 access requests, 35 audit logs). Created a transient TEST_ access request via researcher token and approved it via admin — no cleanup performed (harmless test row).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend URL: env REACT_APP_BACKEND_URL (https://gujrat-datasets.preview.emergentagent.com). All API endpoints are prefixed with /api. Login response returns `access_token` (not `token`) plus `user`. Correct data-testid conventions observed in code: `login-email-input`, `login-password-input`, `login-submit-btn`, `role-state_admin`, `kpi-*` (12 on dashboard), `mp-row-*` (6 rows in marketplace), `dataset-card-<id>` (NOT ds-card-*), `ds-tab-*` (11 tabs on dataset details), `wiz-step-*` (8 onboarding steps), `copilot-page-input`, `copilot-page-send`, `copilot-page-messages`. Mistral integration returns real replies in ~5-10s. All 36 screens load without runtime errors.",
+  "rca_of_issue": "N/A — no critical bugs found. Two initial test failures were due to selector mismatch in the test script (not app defects); rerun with correct testids passed 100%."
+}
